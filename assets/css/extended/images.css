@@ -1,0 +1,5 @@
+/* Post images carry width/height attributes (layouts/_markup/render-image.html) for their aspect ratio.
+   PaperMod caps their width at 100%; without height: auto the height attribute would stay fixed and stretch them. */
+.md-content img {
+    height: auto;
+}

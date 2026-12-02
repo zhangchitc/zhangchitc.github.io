@@ -1,0 +1,29 @@
+{{- /* PaperMod's image render hook (_markup/render-image.html) plus width and height read from the image itself,
+       so the browser reserves the space before a lazy-loaded image arrives and the text doesn't jump.
+       assets/css/extended/images.css adds height: auto so the attributes don't stretch scaled-down images. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $size := dict -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+    {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+      {{- $size = dict "width" (string .Width) "height" (string .Height) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge $size .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}
