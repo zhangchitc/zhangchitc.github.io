@@ -102,3 +102,13 @@ enableGitInfo = true
 
 [outputs]
   home = ['HTML', 'RSS', 'JSON']
+
+# Tag and category pages only list posts, so keep them out of search results and the sitemap
+# and leave crawling to the posts themselves. PaperMod turns robotsNoIndex into <meta name="robots" content="noindex, nofollow">.
+[[cascade]]
+  [cascade.params]
+    robotsNoIndex = true
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    kind = '{taxonomy,term}'
