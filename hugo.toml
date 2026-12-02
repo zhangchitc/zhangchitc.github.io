@@ -32,6 +32,22 @@ enableGitInfo = true
   ShowShareButtons = true
   ShareButtons = ['x', 'linkedin', 'reddit', 'facebook']
 
+  # PaperMod uses assets.favicon as the JSON-LD logo, which Google wants as an image of at least 112x112,
+  # so point it at the 180x180 PNG; it also becomes the plain <link rel="icon">, next to the 16/32px ones.
+  [params.assets]
+    favicon = 'apple-touch-icon.png'
+
+  # JSON-LD sameAs: the profiles below minus the RSS feed, which isn't a profile. Keep in sync with socialIcons.
+  [params.schema]
+    sameAs = [
+      'https://x.com/zhangchitc',
+      'https://www.linkedin.com/in/chi-zhang-514a3837/',
+      'https://github.com/zhangchitc',
+      'https://www.youtube.com/@zhangchitc',
+      'https://www.xiaohongshu.com/user/profile/58859cb882ec3975b07ed4ac',
+      'https://www.douyin.com/user/MS4wLjABAAAAT7-Z9A33Rto45bSreupLwUxz5CvGJh2GRnF3JuEDV6Q',
+    ]
+
   [params.homeInfoParams]
     Title = "Chi's Blog"
     Content = 'Notes on how LLMs and coding agents work under the hood.'
