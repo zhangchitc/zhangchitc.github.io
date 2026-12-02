@@ -8,6 +8,11 @@ enableRobotsTXT = true
 # Needs full history: the workflow checks out with fetch-depth: 0.
 enableGitInfo = true
 
+# A `lastmod` in front matter wins over git. Posts pin it because 80a04e6 re-dated all of them in one commit,
+# which gave every post the same git time. After a real content edit, bump the post's `lastmod` (or delete it).
+[frontmatter]
+  lastmod = ['lastmod', ':git', ':default']
+
 [pagination]
   pagerSize = 10
 
