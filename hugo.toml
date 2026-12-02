@@ -1,4 +1,4 @@
-baseURL = 'https://zhangchitc.github.io/'
+baseURL = 'https://zhangchitc.com/'
 locale = 'en-us'
 title = "Chi's Blog"
 theme = 'PaperMod'
