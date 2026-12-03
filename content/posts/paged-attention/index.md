@@ -1,7 +1,7 @@
 ---
 title: "How PagedAttention Works: Paging the KV Cache Like an Operating System"
 date: 2026-08-18T21:09:00+08:00
-lastmod: 2026-11-04T01:24:00+08:00
+lastmod: 2026-12-03T13:39:34+08:00
 tags: ["vllm", "paged-attention", "kv-cache", "prompt-caching", "inference"]
 summary: "Why serving LLMs fragments GPU memory, and how vLLM's PagedAttention fixes it with OS-style paging: physical blocks, a block table, chained block hashes, and a walkthrough of how blocks are allocated, shared, freed and evicted."
 math: true
@@ -11,7 +11,7 @@ images: ["posts/paged-attention/cover_en.png"]
 
 When I was digging into prompt caching in OpenAI's Codex, I noticed something odd: the number of cached tokens always went up in steps of 512. The reason is that before a prompt reaches the model, it gets cut into blocks of a fixed number of tokens, and both prefix matching and the KV cache work one block at a time.
 
-That block-based design has a name: PagedAttention. I only sketched the idea back then. This post walks through how PagedAttention works in vLLM, the open-source inference engine it was built for. (I'm using vLLM because its implementation is public. I'm not claiming OpenAI's servers run the same code.)
+That block-based design has a name: PagedAttention. I only sketched the idea back then. This post walks through how paged attention works in vLLM, the open-source inference engine it was built for. (I'm using vLLM because its implementation is public. I'm not claiming OpenAI's servers run the same code.)
 
 ## Two kinds of memory fragmentation
 
