@@ -1,7 +1,7 @@
 ---
 title: "Why FlashAttention is So Fast"
 date: 2026-08-23T17:09:00+08:00
-lastmod: 2026-11-04T01:34:59+08:00
+lastmod: 2026-12-03T13:39:34+08:00
 tags: ["flash-attention", "attention", "gpu", "online-softmax", "inference"]
 summary: "FlashAttention does every multiplication standard attention does, yet runs several times faster. We build it up step by step from the GPU memory hierarchy: kernel fusion, safe softmax, online softmax, and tiling."
 math: true
@@ -9,7 +9,7 @@ ShowToc: true
 images: ["posts/flash-attention/cover_en.png"]
 ---
 
-The FlashAttention paper has a striking benchmark. Training GPT-2 small on eight A100s took 9.5 days with the Hugging Face implementation and 4.7 days with NVIDIA's Megatron-LM. With FlashAttention it took 2.7 days, and the trained model was exactly as good: all three reached the same perplexity of 18.2. In another benchmark, reads and writes to GPU memory dropped from 40.3 GB to 4.4 GB, about 9× less. (These are the paper's 2022 comparisons. Both baselines have since adopted fused attention kernels, so the gap would be smaller today.)
+The paper behind FlashAttention (often just called flash attention) has a striking benchmark. Training GPT-2 small on eight A100s took 9.5 days with the Hugging Face implementation and 4.7 days with NVIDIA's Megatron-LM. With FlashAttention it took 2.7 days, and the trained model was exactly as good: all three reached the same perplexity of 18.2. In another benchmark, reads and writes to GPU memory dropped from 40.3 GB to 4.4 GB, about 9× less. (These are the paper's 2022 comparisons. Both baselines have since adopted fused attention kernels, so the gap would be smaller today.)
 
 FlashAttention-style kernels are now a standard part of the modern LLM stack. PyTorch 2, Hugging Face and vLLM all ship them as attention backends. So how does it pull this off? This post builds it up one step at a time.
 

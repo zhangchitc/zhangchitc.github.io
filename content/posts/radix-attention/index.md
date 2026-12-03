@@ -1,7 +1,7 @@
 ---
 title: "RadixAttention: How SGLang Reuses the KV Cache Across Requests"
 date: 2026-09-26T20:12:00+08:00
-lastmod: 2026-11-05T13:06:30+08:00
+lastmod: 2026-12-03T13:39:34+08:00
 tags: ["sglang", "radix-attention", "kv-cache", "prefix-caching", "inference"]
 summary: "SGLang keeps the KV cache in a radix tree: edges hold runs of tokens, nodes hold the GPU slot indices where their KV lives. We walk through the slot pool, TreeNode, inserting and splitting nodes, LRU eviction, and four requests that fill the pool and force an eviction."
 math: false
@@ -81,7 +81,7 @@ In this tree, `evictable_leaves` holds three leaves, circled in red. Their `last
 
 ## The full walkthrough: three requests, every structure updated
 
-That's every piece of the radix tree. Now let's run one complete example to see how RadixAttention behaves. To keep it small, assume the pool has only 11 slots, every request generates a single token and then finishes, and the requests arrive one after another.
+That's every piece of the radix tree. Now let's run one complete example to see how radix attention behaves. To keep it small, assume the pool has only 11 slots, every request generates a single token and then finishes, and the requests arrive one after another.
 
 At time 0, request 0, "Why my code throws errors", arrives. The tree is still empty, so the walk stops at the root, and the hit value, the set of cached slots the request can reuse, is empty. None of the five tokens can be skipped, and all of them go through the forward pass. So we `alloc(5)` from `free_pages`, which hands out slots 1 to 5, and after the forward pass those slots hold the KV cache for "Why my code throws errors". Once that's done, the whole prompt is inserted into the tree as a single edge of five tokens. Its node's value is [1,2,3,4,5], and its `last_access_time` is time 0.
 
