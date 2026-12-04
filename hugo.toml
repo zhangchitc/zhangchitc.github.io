@@ -51,7 +51,7 @@ enableGitInfo = true
   # The header already shows the site name, so the home page's h1 says what the blog covers instead.
   [params.homeInfoParams]
     Title = 'How LLMs Work: Model Architecture and AI Infra, Explained'
-    Content = 'Step-by-step explainers on various attention mechanisms, the KV cache, RoPE, mixture of experts, and how vLLM and SGLang serve models at scale.'
+    Content = 'Step-by-step explainers on the Transformer, various attention mechanisms, the KV cache, RoPE, mixture of experts, and how vLLM and SGLang serve models at scale.'
 
   # Google Search Console ownership; keep it, Google re-checks periodically
   [params.analytics.google]
