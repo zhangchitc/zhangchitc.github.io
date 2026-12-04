@@ -48,9 +48,10 @@ enableGitInfo = true
       'https://www.douyin.com/user/MS4wLjABAAAAT7-Z9A33Rto45bSreupLwUxz5CvGJh2GRnF3JuEDV6Q',
     ]
 
+  # The header already shows the site name, so the home page's h1 says what the blog covers instead.
   [params.homeInfoParams]
-    Title = "Chi's Blog"
-    Content = 'Notes on how LLMs and coding agents work under the hood.'
+    Title = 'How LLMs Work: Model Architecture and AI Infra, Explained'
+    Content = 'Step-by-step explainers on various attention mechanisms, the KV cache, RoPE, mixture of experts, and how vLLM and SGLang serve models at scale.'
 
   # Google Search Console ownership; keep it, Google re-checks periodically
   [params.analytics.google]
