@@ -1,5 +1,5 @@
 {{- /* Copy of PaperMod's _partials/head.html at theme commit 1181196. The one change is the <title> line:
-       PaperMod gives the home page just site.Title, so params.homeTitle is put in front of it.
+       PaperMod gives the home page just site.Title; here it gets params.homeTitle instead, when that is set.
        When bumping the theme, copy the new head.html over this one and redo that line. */ -}}
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -11,7 +11,7 @@
 {{- end }}
 
 {{- /* Title */}}
-<title>{{ if .IsHome }}{{ with site.Params.homeTitle }}{{ . }} | {{ end }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+<title>{{ if .IsHome }}{{ site.Params.homeTitle | default site.Title }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}
