@@ -1,0 +1,5 @@
+/* PaperMod gives the home intro a min-height (320px, 260px on phones) and centers the text in it,
+   so a few lines of intro sit in a band of empty space. Let it take its natural height. */
+.first-entry.home-info {
+    min-height: 0;
+}
