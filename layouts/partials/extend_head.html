@@ -22,7 +22,9 @@
 </style>
 {{- end }}
 
-{{- /* Cloudflare Web Analytics: production builds only, so `hugo server` previews are never counted */ -}}
+{{- /* Cloudflare and Ahrefs Web Analytics: production builds only, so `hugo server` previews are never counted.
+       Cloudflare has real-user Core Web Vitals; Ahrefs has deeper traffic breakdowns next to its SEO tools. */ -}}
 {{- if hugo.IsProduction }}
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "49f033d119314c62be664075e5e0d58c"}'></script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="bMrPjlYPhLJ9mCzVJtFRHQ" async></script>
 {{- end }}
