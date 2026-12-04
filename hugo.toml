@@ -19,6 +19,9 @@ enableGitInfo = true
 [params]
   env = 'production'
   description = 'Notes on how LLMs and coding agents work under the hood.'
+  # Home page <title> only, followed by " | Chi's Blog"; other pages keep "<page title> | Chi's Blog".
+  # Read by layouts/partials/head.html. og:title and the RSS feed name stay the site title.
+  homeTitle = 'How LLMs Work: Attention, KV Cache, MoE and AI Infra'
   author = 'Chi Zhang'
   defaultTheme = 'auto'
   ShowReadingTime = true
