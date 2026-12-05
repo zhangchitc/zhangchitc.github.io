@@ -1,7 +1,7 @@
 ---
 title: "KV Cache vs. Prompt Cache: What's the Difference?"
 date: 2026-05-24T14:53:00+08:00
-lastmod: 2026-11-02T01:36:49+08:00
+lastmod: 2026-12-05T19:31:58+08:00
 tags: ["transformer", "attention", "kv-cache", "prompt-caching", "inference"]
 summary: "A prompt cache doesn't store your last answer. We walk through prefill, decode and attention to see what the KV cache keeps, and how a prompt cache reuses it across requests."
 math: true
@@ -122,7 +122,7 @@ Note that a cache hit doesn't mean you get a ready-made answer. What it saves is
 
 To wrap up, here's how the two compare.
 
-![KV cache vs prompt cache, side by side](t7_comparison.png)
+![KV cache: stores K and V for every token in the current request, saves recomputing them at each decode step (O(N²) to O(N)), freed when the request ends. Prompt cache: stores the KV cache of a prefix repeated across requests, skips its prefill (O(N²) to O(1)), kept across requests until evicted, e.g. by LRU](t7_comparison.png)
 
 In one sentence: the KV cache saves repeated decode work within a request, and the prompt cache saves repeated prefill work across requests. Used together, one covers decode and the other covers prefill.
 
