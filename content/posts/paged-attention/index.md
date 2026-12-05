@@ -1,7 +1,7 @@
 ---
-title: "How PagedAttention Works: Paging the KV Cache Like an Operating System"
+title: "How vLLM's PagedAttention Pages the KV Cache Like an OS"
 date: 2026-08-18T21:09:00+08:00
-lastmod: 2026-12-03T13:39:34+08:00
+lastmod: 2026-12-05T20:03:30+08:00
 tags: ["vllm", "paged-attention", "kv-cache", "prompt-caching", "inference"]
 summary: "Why serving LLMs fragments GPU memory, and how vLLM's PagedAttention fixes it with OS-style paging: physical blocks, a block table, chained block hashes, and a walkthrough of how blocks are allocated, shared, freed and evicted."
 math: true
@@ -79,7 +79,7 @@ $$
 
 Because the hash is chained, block n's hash already folds in every token from the first block through block n. So when two blocks have the same hash, we know that block and everything before it are identical. A matching prefix is exactly what prompt caching needs before it can reuse anything.
 
-## Two lookup structures
+## Two lookup structures: the block hash map and the block table
 
 PagedAttention in vLLM relies on two more data structures. The first is `BlockHashToBlockMap`, a map from block hash to `KVCacheBlock`. There's a single global copy shared by all requests. When a new request arrives, vLLM looks up each of its block hashes in this map. A hit means some earlier request already computed that prefix, and the map says where in GPU memory the result is stored.
 
@@ -131,7 +131,7 @@ The last two blocks missed, so they need new blocks from the free queue: physica
 
 ![Time 4: blocks 3 and 2 are allocated for the misses, and block 2's old hash 0xABKL is evicted](t8_misses.png)
 
-## Wrapping up
+## Summary: blocks that can be paged, mapped and shared
 
 To sum up, PagedAttention cuts the KV cache into blocks that can be paged, mapped and shared. Physical blocks in GPU memory are small fixed-size slots for KV tensors. The hash map lets different requests find the same block by its content. `ref_cnt` keeps a shared block from being freed while someone still uses it. And the free queue lets blocks from finished requests be picked back up by the next request. Together, these make far better use of GPU memory when serving LLMs.
 
