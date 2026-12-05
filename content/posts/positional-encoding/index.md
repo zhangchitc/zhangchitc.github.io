@@ -1,7 +1,7 @@
 ---
 title: "Why Transformers Need Positional Encoding"
 date: 2026-09-05T19:28:00+08:00
-lastmod: 2026-11-01T11:07:24+08:00
+lastmod: 2026-12-05T19:31:58+08:00
 tags: ["transformer", "attention", "positional-encoding"]
 summary: "Attention can't tell \"dog bites man\" from \"man bites dog\". We try integer, fractional and binary encodings, see where each one breaks, and arrive at sines and cosines: a set of clock hands spinning at different speeds."
 math: true
@@ -36,7 +36,7 @@ In the first sentence, the query vector for "hurt" is dotted with the key vector
 
 In the second sentence, Alice and Bob trade places, so the scores come out as \(q_{\text{hurt}} \cdot k_{\text{Bob}}\), \(q_{\text{hurt}} \cdot k_{\text{hits}}\), \(q_{\text{hurt}} \cdot k_{\text{Alice}}\). It's the same set of terms in a different order, and the value vectors get reshuffled in exactly the same way.
 
-![Two sentences, same terms in a different order](t1_two_sentences.png)
+!["Alice hits Bob who's hurt" and "Bob hits Alice who's hurt": hurt's scores against Alice and Bob trade places, and so do their value vectors](t1_two_sentences.png)
 
 That's the whole problem. A value vector's weight depends only on its own score, not on where it shows up in the list. So every value vector gets the same weight in both sentences, and since addition doesn't care about order, both sentences produce exactly the same output vector.
 
@@ -48,15 +48,15 @@ The most direct fix is to add each token's position number to its embedding.
 
 Say the sequence is 64 tokens long and "Bob" is token 24. Every token is a \(d\)-dimensional embedding vector.
 
-![Bob is token 24](t2_tokens.png)
+![The sentence "Alice hits Bob who's hurt" with each token numbered by position; Bob is token 24](t2_tokens.png)
 
 The naive version adds 24 to every dimension of Bob's embedding. It's simple, but the problem is obvious. Embedding values are small numbers like the ones below, and position numbers are one or two orders of magnitude larger. Add the two together and the position drowns out whatever the embedding was saying about the word.
 
-![Absolute encoding](t2_absolute.png)
+![Absolute encoding: Bob's embedding values (0.418, −1.132, 0.874, …) with 24 added to every dimension](t2_absolute.png)
 
 So let's scale it down. Divide the position by the sequence length \(L\), and every value lands between 0 and 1.
 
-![Fractional encoding](t2_fraction.png)
+![Fractional encoding: the same embedding with 24/64 = 0.375 added to every dimension](t2_fraction.png)
 
 Now the position no longer drowns out the embedding, but we've traded one problem for another: the encoding depends on how long the sequence is. Token 24 gets 0.375 in a 64-token sequence but 0.024 in a 1,000-token one.
 
@@ -75,7 +75,7 @@ Let's try again. Another way to write down a position is in binary.
 
 24 in binary is 011000. Every digit is either 0 or 1, so the values stay in a fixed range. And position 24 is always 011000, however long the sequence is. Add those six bits to six dimensions of the embedding, one bit each, and you have a binary positional encoding.
 
-![Binary encoding of position 24](t3_binary_vector.png)
+![Binary encoding: 24 = 011000, added to six dimensions of the embedding, one bit each](t3_binary_vector.png)
 
 It helps to picture each bit as a square wave. The horizontal axis is position, from 0 to 63, and each row tracks one bit:
 
@@ -104,7 +104,7 @@ This is where "Attention Is All You Need", the paper that introduced the Transfo
 
 The idea is to split the encoding vector's \(d\) dimensions into pairs. In each pair, the even dimension gets a sine and the odd dimension gets a cosine:
 
-![The sinusoidal positional encoding formula](t4_pe_formula.png)
+![Sinusoidal encoding: PE(pos, 2i) = sin(pos / 10000^(2i/d)) and PE(pos, 2i+1) = cos(pos / 10000^(2i/d)), so the vector's dimensions alternate sine and cosine](t4_pe_formula.png)
 
 Both lines share the same argument. One takes its sine and the other its cosine. Here \(pos\) is the position, \(i\) is the index of the pair, \(d\) is the size of the vector, and 10000 is a fixed constant.
 
@@ -151,7 +151,7 @@ Let's plug in \(d = 8\), which gives four pairs.
 - For \(i = 1\), the exponent is 0.25, and \(10000^{0.25}\) is exactly 10. The wavelength is \(20\pi\).
 - The pattern continues: each pair's wavelength is 10 times the previous one.
 
-![Wavelengths for d = 8](t5_table_d8.png)
+![For d = 8, each sine pair's wavelength grows tenfold: 2π, 20π, 200π, 2000π, with each curve drawn out](t5_table_d8.png)
 
 (The curves on the right show the pattern, not the true scale. Each row is drawn twice as wide as the one above. At the real 10× ratio, the bottom rows would look flat.)
 

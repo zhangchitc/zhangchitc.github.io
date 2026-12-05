@@ -1,7 +1,7 @@
 ---
 title: "How RoPE Improves on Sinusoidal Positional Encoding"
 date: 2026-09-13T16:34:00+08:00
-lastmod: 2026-11-05T19:30:09+08:00
+lastmod: 2026-12-05T19:31:58+08:00
 tags: ["rope", "positional-encoding", "attention", "transformer"]
 summary: "Sinusoidal encoding has a neat rotation property, but it breaks once the encoding goes through attention's projection matrices. We expand the dot product to see why, then put RoPE through the same expansion and watch the absolute positions cancel out."
 math: true
@@ -27,7 +27,7 @@ Since relative position is what we care about, let's see how sinusoidal encoding
 
 Now suppose we're handed one encoding but not the position it came from. Can we work out the encoding \(k\) positions later? In clock terms: we know which way the hand points, we turn it counterclockwise by \(k\) steps of \(\omega_i\), and we want to know where it ends up.
 
-![Turning PE(?) counterclockwise by ω_i·k gives PE(?+k); the turn is the matrix R_i(k)](t2_rotate.png)
+![Turning the encoding at an unknown position, PE(?), counterclockwise by ω_i·k gives PE(?+k); the turn is the rotation matrix R_i(k)](t2_rotate.png)
 
 Here's how to solve it. Call the unknown position \(pos\), so what we want is the encoding at \(pos + k\). Write it out as a vector using the definition, with \(pos + k\) as the argument, and expand the sine and cosine with the angle-addition identities. (I'll skip the trigonometry itself; any high-school textbook has it.) The result factors neatly into a matrix times a vector. The vector on the right is the encoding we already have. The matrix on the left depends only on the offset \(k\), and \(pos\) appears nowhere in it. So given any encoding, multiplying it by this matrix gives the encoding at any offset from it, without knowing where it started. In clock terms this operation is a counterclockwise turn by \(k\) steps, so what we've done is derive the rotation matrix \(R_i(k)\) by calculation.
 
