@@ -1,5 +1,5 @@
 ---
-title: "Why FlashAttention is So Fast"
+title: "Why FlashAttention Is So Fast"
 date: 2026-08-23T17:09:00+08:00
 lastmod: 2026-12-03T13:39:34+08:00
 tags: ["flash-attention", "attention", "gpu", "online-softmax", "inference"]

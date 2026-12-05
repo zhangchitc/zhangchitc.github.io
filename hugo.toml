@@ -18,7 +18,7 @@ enableGitInfo = true
 
 [params]
   env = 'production'
-  description = 'Notes on how LLMs and coding agents work under the hood.'
+  description = 'Step-by-step explainers on the Transformer, various attention mechanisms, the KV cache, RoPE, mixture of experts, and how vLLM and SGLang serve models at scale.'
   # The home page's whole <title>, with no " | Chi's Blog" after it; other pages keep "<page title> | Chi's Blog".
   # Read by layouts/partials/head.html. og:title and the RSS feed name stay the site title.
   homeTitle = 'How LLMs Work: Attention, KV Cache, MoE and AI Infra'

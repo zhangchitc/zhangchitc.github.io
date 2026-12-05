@@ -1,9 +1,9 @@
 ---
 title: "How RoPE Improves on Sinusoidal Positional Encoding"
 date: 2026-09-13T16:34:00+08:00
-lastmod: 2026-12-05T19:31:58+08:00
+lastmod: 2026-12-05T20:03:30+08:00
 tags: ["rope", "positional-encoding", "attention", "transformer"]
-summary: "Sinusoidal encoding has a neat rotation property, but it breaks once the encoding goes through attention's projection matrices. We expand the dot product to see why, then put RoPE through the same expansion and watch the absolute positions cancel out."
+summary: "Sinusoidal encoding has a neat rotation property, but it breaks once the encoding goes through attention's projection matrices. We expand the dot product to see why, then put RoPE (rotary position embedding) through the same expansion and watch the absolute positions cancel out."
 math: true
 ShowToc: true
 images: ["posts/rope/cover_en.png"]
@@ -93,7 +93,7 @@ How should we read the result? We set out to compute the dot product of \(q'_m\)
 
 That's what the formula says: the dot product of \(q'_m\) and \(k'_n\) equals the dot product of \(q\) with \(k\) rotated counterclockwise by \(n - m\) steps. This is exactly the form we asked for at the start. It involves only \(q\), \(k\) and their relative position \(n - m\), which is a very clean result.
 
-## Side by side
+## Sinusoidal encoding vs RoPE, side by side
 
 To wrap up, let's line the two encodings up against each other.
 
