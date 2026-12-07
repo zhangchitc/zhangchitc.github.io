@@ -96,12 +96,12 @@ enableGitInfo = true
     name = 'Posts'
     url = '/posts/'
     weight = 10
-  # The Chinese video pages, built from the zhangchitc/codex repo and served at /codex/ (GitHub Pages project site).
+  # The Chinese video pages, built from the zhangchitc/videos repo and served at /videos/ (GitHub Pages project site).
   # Its header copies this menu, so change both together.
   [[menu.main]]
     identifier = 'videos'
     name = 'Videos'
-    url = '/codex/'
+    url = '/videos/'
     weight = 15
   [[menu.main]]
     identifier = 'archives'

@@ -1,5 +1,5 @@
-{{- /* Copy of PaperMod's robots.txt at theme commit 1181196, plus the sitemap of the /codex/ video pages,
-       which the zhangchitc/codex repo builds and serves as a separate GitHub Pages site under this domain. */ -}}
+{{- /* Copy of PaperMod's robots.txt at theme commit 1181196, plus the sitemap of the /videos/ video pages,
+       which the zhangchitc/videos repo builds and serves as a separate GitHub Pages site under this domain. */ -}}
 User-agent: *
 {{- if hugo.IsProduction | or (eq site.Params.env "production") }}
 Disallow:
@@ -7,4 +7,4 @@ Disallow:
 Disallow: /
 {{- end }}
 Sitemap: {{ "sitemap.xml" | absURL }}
-Sitemap: {{ "codex/sitemap.xml" | absURL }}
+Sitemap: {{ "videos/sitemap.xml" | absURL }}

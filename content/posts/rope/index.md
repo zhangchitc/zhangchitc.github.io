@@ -7,7 +7,7 @@ summary: "Sinusoidal encoding has a neat rotation property, but it breaks once t
 math: true
 ShowToc: true
 images: ["posts/rope/cover_en.png"]
-video: "/codex/rope/"
+video: "/videos/rope/"
 ---
 
 In [the last post](/posts/positional-encoding/) we looked at why Transformers need positional encoding, and at how the sinusoidal scheme encodes a token's position the way the second, minute and hour hands of a clock encode the time. Yet today's frontier models, DeepSeek-V3, GLM-4.5 and Qwen 3 among them, all use something else: rotary position embedding, or RoPE. Why have the newest models moved away from sinusoidal encoding? What goes wrong with it, and how does RoPE fix it? This post walks through how RoPE works.

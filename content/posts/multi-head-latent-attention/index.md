@@ -7,7 +7,7 @@ summary: "MLA caches one 512-dimensional latent per token instead of 128 heads' 
 math: true
 ShowToc: true
 images: ["posts/multi-head-latent-attention/cover_en.png"]
-video: "/codex/multi-head-latent-attention/"
+video: "/videos/multi-head-latent-attention/"
 ---
 
 On January 27, 2025, Nvidia lost nearly $600 billion in market value in a single day, the largest one-day loss in US stock market history, and DeepSeek set it off. People were stunned to learn that DeepSeek-V3, the base model behind DeepSeek-R1, had been trained for less than a tenth of what GPT-4 reportedly cost, yet it matched GPT-4o on benchmarks. How could it be so cheap? One of the key pieces of its architecture is Multi-Head Latent Attention, or MLA, which drastically cuts the memory that attention needs, above all the KV cache at inference time. This post takes MLA apart one step at a time.

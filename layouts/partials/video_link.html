@@ -1,5 +1,5 @@
-{{- /* Link from a post to its video version on /codex/<slug>/ (zhangchitc/codex repo).
-       Set `video: "/codex/<slug>/"` in the post's front matter; posts without it render nothing. */ -}}
+{{- /* Link from a post to its video version on /videos/<slug>/ (zhangchitc/videos repo).
+       Set `video: "/videos/<slug>/"` in the post's front matter; posts without it render nothing. */ -}}
 {{- with .Params.video }}
 <a class="video-link" href="{{ . | absURL }}">
     <span class="video-link-play" aria-hidden="true">

@@ -7,7 +7,7 @@ summary: "We build the KV cache size formula one factor at a time, from single-h
 math: true
 ShowToc: true
 images: ["posts/kv-cache-memory/cover_en.png"]
-video: "/codex/kv-cache-memory/"
+video: "/videos/kv-cache-memory/"
 ---
 
 In my [last post](/posts/kv-cache-vs-prompt-cache/) I explained that a prompt cache stores the KV cache for your prompt. Several readers followed up with the obvious next question: how much physical GPU memory does that KV cache take up? And with memory chips as expensive as they are right now, how do you fit more context into the memory you have?
