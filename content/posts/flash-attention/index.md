@@ -7,6 +7,7 @@ summary: "FlashAttention does every multiplication standard attention does, yet 
 math: true
 ShowToc: true
 images: ["posts/flash-attention/cover_en.png"]
+video: "/codex/flash-attention/"
 ---
 
 The paper behind FlashAttention (often just called flash attention) has a striking benchmark. Training GPT-2 small on eight A100s took 9.5 days with the Hugging Face implementation and 4.7 days with NVIDIA's Megatron-LM. With FlashAttention it took 2.7 days, and the trained model was exactly as good: all three reached the same perplexity of 18.2. In another benchmark, reads and writes to GPU memory dropped from 40.3 GB to 4.4 GB, about 9× less. (These are the paper's 2022 comparisons. Both baselines have since adopted fused attention kernels, so the gap would be smaller today.)

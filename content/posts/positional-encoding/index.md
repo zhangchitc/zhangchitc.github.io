@@ -7,6 +7,7 @@ summary: "Attention can't tell \"dog bites man\" from \"man bites dog\". We try 
 math: true
 ShowToc: true
 images: ["posts/positional-encoding/cover_en.png"]
+video: "/codex/positional-encoding/"
 ---
 
 "Dog bites man" and "man bites dog" contain exactly the same words. Swap two of them and the meaning flips.

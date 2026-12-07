@@ -16,3 +16,60 @@
     height: auto;
     cursor: zoom-in;
 }
+
+/* Link to a post's video version (layouts/partials/video_link.html), boxed like the table of contents below it. */
+.video-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: var(--content-gap);
+    padding: 12px 16px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease;
+}
+
+[data-theme="dark"] .video-link {
+    background: var(--entry);
+}
+
+.video-link:hover {
+    border-color: var(--tertiary);
+}
+
+.video-link-play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding-left: 3px;
+    border-radius: 50%;
+    background: #e62117;
+}
+
+.video-link-text {
+    display: grid;
+    flex: 1;
+    line-height: 1.4;
+}
+
+.video-link-text strong {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.video-link-text span {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.video-link-arrow {
+    color: var(--secondary);
+    transition: transform 0.2s ease;
+}
+
+.video-link:hover .video-link-arrow {
+    transform: translateX(3px);
+}

@@ -7,6 +7,7 @@ summary: "Naive batching holds every slot until the longest request finishes. Co
 math: false
 ShowToc: true
 images: ["posts/continuous-batching/cover_en.png"]
+video: "/codex/continuous-batching/"
 ---
 
 When an LLM runs inference on one request at a time, most of the GPU's compute sits idle. Think of a road at rush hour: every car could carry at least four people, but each one has only the driver, so most of the road's capacity goes to waste. That's what happens on the GPU, and it's the reason inference engines batch requests. Batching sends several inputs through the model together, which keeps the Tensor Cores busy and raises the model's throughput dramatically. Frameworks like vLLM and SGLang go a step further with a technique called continuous batching. This post walks through how it works.
