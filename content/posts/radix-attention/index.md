@@ -7,7 +7,7 @@ summary: "SGLang keeps the KV cache in a radix tree: edges hold runs of tokens, 
 math: false
 ShowToc: true
 images: ["posts/radix-attention/cover_en.png"]
-video: "/codex/radix-attention/"
+video: "/videos/radix-attention/"
 ---
 
 In an [earlier post](/posts/paged-attention/) I covered vLLM's PagedAttention and how it manages the KV cache in fixed-size blocks of GPU memory. Plenty of readers asked about SGLang next, so this post covers SGLang's core attention mechanism, RadixAttention.
