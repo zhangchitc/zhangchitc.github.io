@@ -3,3 +3,16 @@
 .first-entry.home-info {
     min-height: 0;
 }
+
+/* Post images are links that open the full-size file in a zoomable viewer (layouts/_markup/render-image.html).
+   A block link as wide as its image gets the focus ring around the image, and no click area beside it.
+   The <img> carries its pixel width and height, so height: auto keeps its shape when max-width scales it down. */
+.md-content a.lightbox {
+    display: block;
+    width: fit-content;
+}
+
+.md-content a.lightbox img {
+    height: auto;
+    cursor: zoom-in;
+}

@@ -1,0 +1,39 @@
+{{- /* Copy of PaperMod's _markup/render-image.html at theme commit 1181196, plus one change: an image file from the
+       post's own folder gets wrapped in a link to its full-size file, which the PhotoSwipe block in
+       layouts/partials/extend_head.html opens in a zoomable viewer. Its pixel size goes on the link for the viewer
+       and on the <img> so the page doesn't jump as images load.
+       When bumping the theme, copy the new render-image.html over this one and redo that change. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $full := false -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* Post folder only, to match where extend_head.html loads the viewer; and formats Hugo can size, so not SVG. */ -}}
+  {{- with .PageInner.Resources.Get $path -}}
+    {{- if in (slice "png" "jpeg" "gif" "webp") .MediaType.SubType -}}
+      {{- $full = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+{{- with $full -}}
+  {{- $attributes = merge $attributes (dict "width" (string .Width) "height" (string .Height)) -}}
+  <a class="lightbox" href="{{ .RelPermalink }}" data-pswp-width="{{ .Width }}" data-pswp-height="{{ .Height }}">
+{{- end -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- with $full }}</a>{{ end -}}
+{{- /**/ -}}
