@@ -1,0 +1,16 @@
+{{- /* Link from a post to its video version on /codex/<slug>/ (zhangchitc/codex repo).
+       Set `video: "/codex/<slug>/"` in the post's front matter; posts without it render nothing. */ -}}
+{{- with .Params.video }}
+<a class="video-link" href="{{ . | absURL }}">
+    <span class="video-link-play" aria-hidden="true">
+        <svg width="11" height="12" viewBox="0 0 9 10" fill="#fff">
+            <path d="M0 0.8v8.4a.8.8 0 0 0 1.2.7l7.2-4.2a.8.8 0 0 0 0-1.4L1.2.1A.8.8 0 0 0 0 .8z"></path>
+        </svg>
+    </span>
+    <span class="video-link-text">
+        <strong>Watch the video version</strong>
+        <span>Narrated in Chinese, with chapters and interactive slides</span>
+    </span>
+    <span class="video-link-arrow" aria-hidden="true">→</span>
+</a>
+{{- end }}
