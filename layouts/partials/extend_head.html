@@ -22,6 +22,55 @@
 </style>
 {{- end }}
 
+{{- /* Click a post image to open it full size, zoom and pan it, swipe through the post's images, or download it.
+       PhotoSwipe 5.4.4 (MIT), kept in assets/vendor/photoswipe so this site serves it, with no CDN; to bump it,
+       copy the dist/ files of the new npm release over those. Loaded on pages with image files in their folder,
+       which is where layouts/_markup/render-image.html links images; the 54 KB viewer downloads on the first click.
+       (Not in extend_footer.html: PaperMod caches the footer per page kind, so every post would get the same one.) */ -}}
+{{- if .Resources.ByType "image" }}
+{{- $css := resources.Get "vendor/photoswipe/photoswipe.css" | resources.Minify | fingerprint }}
+{{- $lightbox := resources.Get "vendor/photoswipe/photoswipe-lightbox.esm.min.js" | fingerprint }}
+{{- $viewer := resources.Get "vendor/photoswipe/photoswipe.esm.min.js" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<script type="module">
+  import PhotoSwipeLightbox from '{{ $lightbox.RelPermalink }}';
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: '.post-content',
+    children: 'a.lightbox',
+    pswpModule: () => import('{{ $viewer.RelPermalink }}'),
+    // darker than the default 0.8, so the post's text doesn't show through around the image
+    bgOpacity: 0.9,
+  });
+
+  // Download button, from the PhotoSwipe docs. The file is named after the post as well
+  // ("rope-t4_rotate.gif", not "t4_rotate.gif") so it's still recognizable in the Downloads folder.
+  lightbox.on('uiRegister', () => {
+    lightbox.pswp.ui.registerElement({
+      name: 'download-button',
+      order: 8,
+      isButton: true,
+      tagName: 'a',
+      title: 'Download',
+      html: {
+        isCustomSVG: true,
+        inner: '<path d="M20.5 14.3 17.1 18V10h-2.2v7.9l-3.4-3.6L10 16l6 6.1 6-6.1ZM23 23H9v2h14Z" id="pswp__icn-download"/>',
+        outlineID: 'pswp__icn-download',
+      },
+      onInit: (el, pswp) => {
+        pswp.on('change', () => {
+          const src = pswp.currSlide.data.src;
+          el.href = src;
+          el.download = src.split('/').filter(Boolean).slice(-2).join('-');
+        });
+      },
+    });
+  });
+
+  lightbox.init();
+</script>
+{{- end }}
+
 {{- /* Cloudflare and Ahrefs Web Analytics: production builds only, so `hugo server` previews are never counted.
        Cloudflare has real-user Core Web Vitals; Ahrefs has deeper traffic breakdowns next to its SEO tools. */ -}}
 {{- if hugo.IsProduction }}
