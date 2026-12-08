@@ -4,7 +4,7 @@ url: "/about/"
 keywords: ["Chi Zhang", "张司机在路上", "Chi's Blog", "Claude Code", "Codex", "LLM"]
 ShowReadingTime: false
 ShowBreadCrumbs: false
-ShowShareButtons: false
+disableShare: true
 ShowToc: false
 hideMeta: true
 ---

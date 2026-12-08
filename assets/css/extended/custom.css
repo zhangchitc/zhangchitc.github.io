@@ -73,3 +73,75 @@
 .video-link:hover .video-link-arrow {
     transform: translateX(3px);
 }
+
+/* /links/ (layouts/_shortcodes/links.html): friends as cards, two to a row on wide screens and one on phones,
+   reusing PaperMod's .post-entry card; the blogs I learn from as an unbulleted list. */
+.link-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: var(--content-gap);
+}
+
+.link-card {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    padding: 16px;
+}
+
+.md-content .link-avatar {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 50%;
+}
+
+.md-content span.link-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tertiary);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.md-content .link-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.md-content .link-author,
+.md-content .link-desc,
+.md-content .link-card p {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 15px;
+}
+
+.link-lang {
+    padding: 0 5px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.md-content .link-list {
+    padding-inline-start: 0;
+    list-style: none;
+}
+
+.md-content .link-list li {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.md-content .link-list .link-desc {
+    margin-top: 4px;
+}
