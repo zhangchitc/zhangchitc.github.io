@@ -1,0 +1,61 @@
+# The "Open an issue" link on https://zhangchitc.com/links/ (content/links.md) opens this form.
+# An accepted site goes into data/links.yaml under friends.
+name: List my blog on Links
+description: Ask to have your blog listed on https://zhangchitc.com/links/
+title: "Links: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reaching out! I list blogs with original, technical writing about LLMs, ML systems or AI infrastructure,
+        with at least five posts and something new in the last six months, served over HTTPS without a wall of ads.
+        A link back is welcome but never required.
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Your name
+      description: Shown under the site name. Leave it empty if it's the same as the site name.
+  - type: input
+    id: description
+    attributes:
+      label: What you write about
+      description: One sentence. I may edit it to fit the page.
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options:
+        - English
+        - 中文
+        - English and 中文
+    validations:
+      required: true
+  - type: input
+    id: avatar
+    attributes:
+      label: Avatar or logo
+      description: URL of a square image, at least 96×96. I keep a copy on this site rather than loading it from yours.
+  - type: input
+    id: feed
+    attributes:
+      label: RSS or Atom feed
+  - type: input
+    id: backlink
+    attributes:
+      label: Where you link to this blog
+      description: Optional.

@@ -114,6 +114,11 @@ enableGitInfo = true
     url = '/tags/'
     weight = 30
   [[menu.main]]
+    identifier = 'links'
+    name = 'Links'
+    url = '/links/'
+    weight = 35
+  [[menu.main]]
     identifier = 'about'
     name = 'About'
     url = '/about/'

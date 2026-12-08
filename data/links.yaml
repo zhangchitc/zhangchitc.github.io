@@ -1,0 +1,55 @@
+# The sites on /links/ (content/links.md), drawn by layouts/_shortcodes/links.html. A group with no entries isn't shown.
+#
+# friends: blogs listed through a request on GitHub (.github/ISSUE_TEMPLATE/link.yml), drawn as cards.
+#   Save the avatar they send in assets/links/ and give its file name; it's cropped to a square at build time,
+#   and the site's initial stands in without one. The whole card is a link, so description is plain text.
+# reading: blogs I learn from, drawn as a list with no avatar. description is Markdown, so it can link to my posts.
+#
+# Fields: name, url, description, and optional author, lang (EN / 中文 / EN · 中文) and, for friends, avatar.
+
+friends: []
+
+reading:
+  - name: "Lil'Log"
+    author: Lilian Weng
+    url: https://lilianweng.github.io/
+    lang: EN
+    description: >-
+      Long, carefully referenced surveys of ML research.
+      [The Transformer Family](https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/) and
+      [Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/)
+      map out most of the ground this blog covers.
+
+  - name: 科学空间 Scientific Spaces
+    author: Jianlin Su 苏剑林
+    url: https://kexue.fm/
+    lang: 中文
+    description: >-
+      Jianlin Su first published RoPE here in 2021, before the RoFormer paper that
+      [my RoPE post](/posts/rope/) cites. His derivations of positional encoding and attention are worth reading in full.
+
+  - name: Biao's Blog
+    author: Biao He
+    url: https://hebiao064.github.io/
+    lang: EN · 中文
+    description: >-
+      ML systems work from the inside: implementing a FlashAttention backend in SGLang, and cutting memory use and
+      weight-sync time in the RL frameworks verl and slime. His [What is Flash Attention?](https://hebiao064.github.io/flash-attn)
+      is a reference in [my FlashAttention post](/posts/flash-attention/).
+
+  - name: Aleksa Gordić
+    url: https://www.aleksagordic.com/
+    lang: EN
+    description: >-
+      Long anatomies of the stack: vLLM, high-performance matmul kernels on NVIDIA GPUs, collective communication in
+      TPU and GPU clusters. [Inside vLLM](https://www.aleksagordic.com/blog/vllm) is a reference in
+      [my PagedAttention post](/posts/paged-attention/).
+
+  - name: Exploring Language Models
+    author: Maarten Grootendorst
+    url: https://newsletter.maartengrootendorst.com/
+    lang: EN
+    description: >-
+      The Visual Guide series, which explains MoE, quantization, Mamba, reasoning models and agents almost entirely in
+      diagrams. [The MoE guide](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts) is a
+      reference in [my MoE post](/posts/mixture-of-experts/).

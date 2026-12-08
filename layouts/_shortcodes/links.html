@@ -1,0 +1,42 @@
+{{- /* One group of data/links.yaml on /links/: {{< links group="friends" title="Friends" >}}.
+       friends are cards with an avatar; any other group is a list. An empty group writes nothing, heading included. */ -}}
+{{- $group := .Get "group" -}}
+{{- $page := .Page -}}
+{{- with index hugo.Data.links $group }}
+<h2 id="{{ $group }}">{{ $.Get "title" }}</h2>
+{{- if eq $group "friends" }}
+<div class="link-cards">
+  {{- range . }}
+  <article class="post-entry link-card">
+    {{- $avatar := false }}
+    {{- with .avatar }}{{ $avatar = resources.Get (printf "links/%s" .) }}{{ end }}
+    {{- with $avatar }}
+    {{- $img := .Fill "96x96 webp" }}
+    <img class="link-avatar" src="{{ $img.RelPermalink }}" width="48" height="48" alt="" loading="lazy">
+    {{- else }}
+    <span class="link-avatar" aria-hidden="true">{{ substr .name 0 1 }}</span>
+    {{- end }}
+    <div>
+      <h3 class="link-name">{{ .name }}{{ with .lang }} <span class="link-lang">{{ . }}</span>{{ end }}</h3>
+      {{- with .author }}
+      <p class="link-author">{{ . }}</p>
+      {{- end }}
+      <p class="link-desc">{{ .description }}</p>
+    </div>
+    <a class="entry-link" aria-label="{{ .name }}" href="{{ .url }}"></a>
+  </article>
+  {{- end }}
+</div>
+{{- else }}
+<ul class="link-list">
+  {{- range . }}
+  <li>
+    <a class="link-name" href="{{ .url }}">{{ .name }}</a>
+    {{- with .author }} <span class="link-author">· {{ . }}</span>{{ end }}
+    {{- with .lang }} <span class="link-lang">{{ . }}</span>{{ end }}
+    <p class="link-desc">{{ $page.RenderString .description }}</p>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
+{{- end }}
