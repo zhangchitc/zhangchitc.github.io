@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         Thanks for reaching out! I list blogs with original, technical writing about LLMs, ML systems or AI infrastructure,
-        with at least five posts and something new in the last six months, served over HTTPS without a wall of ads.
+        with at least five posts and something new in the last six months.
         A link back is welcome but never required.
   - type: input
     id: name

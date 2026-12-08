@@ -19,7 +19,6 @@ If you write original, technical posts about LLMs, ML systems or AI infrastructu
 
 - Your own technical writing, not reposts or AI-generated summaries
 - At least five posts, with something new in the last six months
-- HTTPS, and no wall of ads
 
 [Open an issue](https://github.com/zhangchitc/zhangchitc.github.io/issues/new?template=link.yml) with your site's details. A link back is welcome but never required. To add this blog to yours:
 
